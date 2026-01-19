@@ -44,8 +44,7 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
 
   const overdue = isOverdue();
 
-  // Animation Variants
-  const variants = {
+   const variants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
     exit: { opacity: 0, x: -50, transition: { duration: 0.2 } }
@@ -68,15 +67,13 @@ function TodoItem({ todo, toggleTodo, deleteTodo, editTodo }) {
       }`}
     >
       <div className="flex items-center space-x-3 flex-1">
-        {/* Priority Bar */}
-        <div className={`w-1.5 h-12 rounded-full ${
+         <div className={`w-1.5 h-12 rounded-full ${
             todo.priority === "High" ? "bg-red-500" : 
             todo.priority === "Medium" ? "bg-yellow-500" : "bg-green-500"
           }`}
         ></div>
         
-        {/* Animated Checkbox */}
-        <motion.button
+         <motion.button
           whileTap={{ scale: 0.8 }}
           onClick={() => toggleTodo(todo.id)}
           className={`w-7 h-7 rounded-full flex items-center justify-center border-2 ${

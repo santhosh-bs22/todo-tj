@@ -19,8 +19,7 @@ function TodoList({ todos, toggleTodo, deleteTodo, editTodo, filter, searchQuery
     return todo.text.toLowerCase().includes(searchQuery.toLowerCase());
   });
 
-  // Empty State Animation
-  if (searchedTodos.length === 0) {
+   if (searchedTodos.length === 0) {
     return (
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
@@ -51,8 +50,7 @@ function TodoList({ todos, toggleTodo, deleteTodo, editTodo, filter, searchQuery
 
   return (
     <div>
-      {/* Header Stats */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl">
+       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl">
         <div>
           <h2 className="text-xl font-bold text-gray-800">
             Your Todos <span className="text-indigo-500">({searchedTodos.length})</span>
@@ -73,8 +71,7 @@ function TodoList({ todos, toggleTodo, deleteTodo, editTodo, filter, searchQuery
         </div>
       </div>
       
-      {/* Priority Stats Grid */}
-      <div className="grid grid-cols-3 gap-3 mb-6">
+       <div className="grid grid-cols-3 gap-3 mb-6">
         {['High', 'Medium', 'Low'].map((p) => {
           const count = searchedTodos.filter(t => t.priority === p).length;
           const colors = {
@@ -97,8 +94,7 @@ function TodoList({ todos, toggleTodo, deleteTodo, editTodo, filter, searchQuery
         })}
       </div>
 
-      {/* Animated List */}
-      <motion.div layout className="space-y-3">
+       <motion.div layout className="space-y-3">
         <AnimatePresence mode="popLayout">
           {searchedTodos.map((todo) => (
             <TodoItem
